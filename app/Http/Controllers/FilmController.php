@@ -93,5 +93,21 @@ class FilmController extends Controller
 
         return view('films.list', ["films" => $films_filtered, "title" => $title]);
     }
+
+    /**
+     * List all films sorted by year, from newest to oldest.
+     */
+    public function sortFilms()
+    {
+        $films = self::readFilms();
+
+        usort($films, function ($a, $b) {
+            return $b['year'] <=> $a['year'];
+        });
+
+        $title = "Listado de pelis ordenadas por año (de más reciente a más antigua)";
+
+        return view('films.list', ["films" => $films, "title" => $title]);
+    }
 }
 
