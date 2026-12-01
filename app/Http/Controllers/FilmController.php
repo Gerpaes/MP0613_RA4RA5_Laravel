@@ -109,5 +109,15 @@ class FilmController extends Controller
 
         return view('films.list', ["films" => $films, "title" => $title]);
     }
+     public function countFilms()
+    {
+        $films = self::readFilms();
+
+        $total = count($films);      // función de PHP que cuenta elementos de un array
+
+        $title = "Número total de películas";
+
+        return view('films.counter', ["title" => $title, "total" => $total]);
+    }
 }
 
