@@ -15,10 +15,7 @@
     <header>
         @section('header')
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-                    <img src="{{ asset('img/logo.png') }}" alt="Logo" width="40" height="40" class="mr-2">
-                    FilmOut
-                </a>
+                <a class="navbar-brand" href="{{ url('/') }}">FilmOut</a>
 
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainMenu"
                     aria-controls="mainMenu" aria-expanded="false" aria-label="Abrir menú">
@@ -36,6 +33,11 @@
                     </ul>
                 </div>
             </nav>
+
+            <a href="{{ url('/') }}">
+                <img src="{{ asset('img/header.jpg') }}" alt="Cabecera FilmOut"
+                    class="w-100 d-block" style="max-height: 220px; object-fit: cover;">
+            </a>
         @show
     </header>
 
@@ -43,8 +45,10 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-white text-center py-3">
+    <footer class="bg-dark text-white text-center pb-3">
         @section('footer')
+            <img src="{{ asset('img/footer.jpg') }}" alt="Todo sobre el cine"
+                class="w-100 d-block mb-3" style="max-height: 180px; object-fit: cover;">
             <p class="mb-0">Gerson Paredes · DAW2 – MP0613 Desarrollo web en entorno servidor · {{ date('Y') }}</p>
         @show
     </footer>
@@ -55,4 +59,4 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 </body>
 
-</html> 
+</html>
