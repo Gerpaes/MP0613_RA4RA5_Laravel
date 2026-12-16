@@ -5,7 +5,7 @@
         "genre": "Drama",
         "country": "Estados Unidos",
         "duration": "1h 42min",
-        "img_url": "https://es.web.img2.acsta.net/medias/nmedia/18/79/45/34/20253823.jpg"
+        "img_url": "https:\/\/es.web.img2.acsta.net\/medias\/nmedia\/18\/79\/45\/34\/20253823.jpg"
     },
     {
         "name": "El Club de los Cinco",
@@ -13,7 +13,7 @@
         "genre": "Comedia",
         "country": "Estados Unidos",
         "duration": "1h 37min",
-        "img_url": "https://pics.filmaffinity.com/El_club_de_los_cinco-192309838-large.jpg"  
+        "img_url": "https:\/\/pics.filmaffinity.com\/El_club_de_los_cinco-192309838-large.jpg"
     },
     {
         "name": "Forrest Gump",
@@ -21,7 +21,7 @@
         "genre": "Drama",
         "country": "Estados Unidos",
         "duration": "2h 22min",
-        "img_url": "https://pics.filmaffinity.com/Forrest_Gump-212765827-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/Forrest_Gump-212765827-large.jpg"
     },
     {
         "name": "Arrival",
@@ -29,7 +29,7 @@
         "genre": "Ciencia Ficción",
         "country": "Estados Unidos",
         "duration": "1h 56min",
-        "img_url": "https://pics.filmaffinity.com/La_llegada-686966912-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/La_llegada-686966912-large.jpg"
     },
     {
         "name": "As Bestas",
@@ -37,6 +37,14 @@
         "genre": "Drama",
         "country": "España",
         "duration": "2h 7min",
-        "img_url": "https://pics.filmaffinity.com/As_bestas-275688233-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/As_bestas-275688233-large.jpg"
+    },
+    {
+        "name": "Interstellar",
+        "year": 2014,
+        "genre": "Ciencia Ficción",
+        "country": "Estados Unidos",
+        "duration": 169,
+        "img_url": "https:\/\/pics.filmaffinity.com\/Interstellar-366875261-large.jpg"
     }
 ]

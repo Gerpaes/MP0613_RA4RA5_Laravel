@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 
 class FilmController extends Controller
 {
@@ -9,7 +11,8 @@ class FilmController extends Controller
     /**
      * Read films from storage
      */
-    public static function readFilms(): array {
+    public static function readFilms(): array
+    {
         $films = Storage::json('/public/films.json');
         return $films;
     }
@@ -18,16 +21,16 @@ class FilmController extends Controller
      * if year is not infomed 2000 year will be used as criteria
      */
     public function listOldFilms($year = null)
-    {        
+    {
         $old_films = [];
         if (is_null($year))
-        $year = 2000;
-    
-        $title = "Listado de Pelis Antiguas (Antes de $year)";    
+            $year = 2000;
+
+        $title = "Listado de Pelis Antiguas (Antes de $year)";
         $films = FilmController::readFilms();
 
         foreach ($films as $film) {
-        //foreach ($this->datasource as $film) {
+            //foreach ($this->datasource as $film) {
             if ($film['year'] < $year)
                 $old_films[] = $film;
         }
@@ -97,8 +100,8 @@ class FilmController extends Controller
     /**
      * List all films sorted by year, from newest to oldest.
      */
-    public function sortFilms()
-    {
+    public function listSortFilms(){
+
         $films = self::readFilms();
 
         usort($films, function ($a, $b) {
@@ -109,7 +112,7 @@ class FilmController extends Controller
 
         return view('films.list', ["films" => $films, "title" => $title]);
     }
-     public function countFilms()
+    public function countFilms()
     {
         $films = self::readFilms();
 
@@ -119,5 +122,43 @@ class FilmController extends Controller
 
         return view('films.counter', ["title" => $title, "total" => $total]);
     }
-}
 
+     public function createFilm(Request $request)
+    {
+        $name = $request->input('name');
+
+        // 1. ¿Ya existe?
+        if ($this->isFilm($name)) {
+            return redirect('/')->with('error', "La película '$name' ya existe");
+        }
+
+        // 2. Montar la película nueva con las mismas claves que el JSON
+        $film = [
+            'name'     => $name,
+            'year'     => (int) $request->input('year'),
+            'genre'    => $request->input('genre'),
+            'country'  => $request->input('country'),
+            'duration' => (int)$request->input('duration'),
+            'img_url'  => $request->input('img_url'),
+        ];
+
+        // 3. Añadirla y guardar
+        $films = self::readFilms();
+        $films[] = $film;
+        Storage::put('/public/films.json', json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+        // 4. Mostrar todas las películas
+        return $this->listFilmsByYear();
+    }
+
+    public function isFilm(string $name): bool
+    {
+        $films = self::readFilms();
+        foreach ($films as $film) {
+            if (strtolower($film['name']) == strtolower($name)) {
+                return true;
+            }
+        }       
+        return false;
+    }
+}
