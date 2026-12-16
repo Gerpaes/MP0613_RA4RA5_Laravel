@@ -35,8 +35,7 @@
             </nav>
 
             <a href="{{ url('/') }}">
-                <img src="{{ asset('img/header.jpg') }}" alt="Cabecera FilmOut"
-                    class="w-100 d-block" style="max-height: 220px; object-fit: cover;">
+                <img src="{{ asset('img/header.jpg') }}" alt="Cabecera FilmOut" class="w-100 d-block">
             </a>
         @show
     </header>
@@ -47,8 +46,7 @@
 
     <footer class="bg-dark text-white text-center pb-3">
         @section('footer')
-            <img src="{{ asset('img/footer.jpg') }}" alt="Todo sobre el cine"
-                class="w-100 d-block mb-3" style="max-height: 180px; object-fit: cover;">
+            <img src="{{ asset('img/footer.jpg') }}" alt="Todo sobre el cine" class="w-100 d-block mb-3">
             <p class="mb-0">Gerson Paredes · DAW2 – MP0613 Desarrollo web en entorno servidor · {{ date('Y') }}</p>
         @show
     </footer>
