@@ -19,16 +19,20 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware('year')->group(function() {
-    Route::group(['prefix'=>'filmout'], function(){
+Route::middleware('year')->group(function () {
+    Route::group(['prefix' => 'filmout'], function () {
         // Routes included with prefix "filmout"
-        Route::get('oldFilms/{year?}',[FilmController::class, "listOldFilms"])->name('oldFilms');
-        Route::get('newFilms/{year?}',[FilmController::class, "listNewFilms"])->name('newFilms');
-        Route::get('filmsByYear/{year?}',[FilmController::class, "listFilmsByYear"])->name('filmsByYear');
-        Route::get('filmsByGenre/{genre?}',[FilmController::class, "listFilmsByGenre"])->name('filmsByGenre');
-        Route::get('listSortFilms',[FilmController::class, "listSortFilms"])->name('sortFilms');
-        Route::get('countFilms',[FilmController::class, "countFilms"])->name('countFilms');
+        Route::get('oldFilms/{year?}', [FilmController::class, "listOldFilms"])->name('oldFilms');
+        Route::get('newFilms/{year?}', [FilmController::class, "listNewFilms"])->name('newFilms');
+        Route::get('filmsByYear/{year?}', [FilmController::class, "listFilmsByYear"])->name('filmsByYear');
+        Route::get('filmsByGenre/{genre?}', [FilmController::class, "listFilmsByGenre"])->name('filmsByGenre');
+        Route::get('listSortFilms', [FilmController::class, "listSortFilms"])->name('sortFilms');
+        Route::get('countFilms', [FilmController::class, "countFilms"])->name('countFilms');
     });
 });
 
-
+Route::middleware('url')->group(function () {
+    Route::group(['prefix' => 'filmin'], function () {
+        Route::post('createFilm', [FilmController::class, "createFilm"])->name('film');
+    });
+});
